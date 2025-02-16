@@ -1,0 +1,9 @@
+<launch>
+    <!-- <arg name="config_path" default = "$(find cloud_processing)/../config/m2dgr_lidar_config.yaml" /> -->
+    <arg name="config_path" default = "$(find cloud_processing)/../config/zed_lidar_config.yaml" />
+    
+    <node pkg="cloud_processing" type="cloud_processing" name="cloud_processing" output="screen">
+        <param name="config_file" type="string" value="$(arg config_path)" />
+    </node>
+
+</launch>

@@ -1,0 +1,7 @@
+<launch>
+    <rosparam file="$(find lvins_estimator)/../config/lidar/lidar_zed.yaml" command="load" />
+    
+    <node pkg="lidar_odometry" type="point_cloud_process" name="point_cloud_process" output="screen" />
+    <node pkg="lidar_odometry" type="direct_ndt" name="direct_ndt" output="screen" />
+    
+</launch>

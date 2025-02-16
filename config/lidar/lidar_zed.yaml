@@ -1,0 +1,67 @@
+imu_topic: "/zed2i/zed_node/imu/data"      #"/zed2i/zed_node/imu/data"  kitti: "/imu_raw"
+point_topic: "/velodyne_points" #ouster: "/ouster/points" velo: "/velodyne_points" kitti: "/points_raw"
+
+# rotation from lidar frame to imu frame
+R_imu_lidar: [ 1.0, 0.0, 0.0,
+               0.0, 1.0, 0.0,
+               0.0, 0.0, 1.0]
+
+# for kitti
+# R_imu_lidar: [ 9.999976e-01, -7.854027e-04, 2.024406e-03,
+#                7.553071e-04, 9.998898e-01, 1.482454e-02,
+#                -2.035826e-03, -1.482298e-02, 9.998881e-01]
+
+# translation from lidar frame to imu frame
+t_imu_lidar: [0.0, 0.0, 0.0]
+# for kitti
+# t_imu_lidar: [8.086759e-01, -3.195559e-01, 7.997231e-01]
+
+
+gravity_norm: 9.81
+
+has_ring: true                 # for kitti datasets: false
+
+sensor_type: "velodyne"         # velodyne; ouster
+
+time_field: "time"              # velodyne for "time"; ouster for "t"
+
+keyframe_pos_thres: 1.0       # meter, 1.0
+keyframe_ang_thres: 5.0       # degree, demo: 0.6rad
+
+min_point_range: 1.0
+max_point_range: 100.0
+
+max_keyframe: 30
+
+voxel_left_size: 0.8          # 0.4 0.8, kitti: 1.0
+
+static_init:
+  init_imu_deque_size: 50
+  init_time_seconds: 1.0
+  init_imu_queue_max_size: 200
+  max_static_gyro_var: 0.5
+  max_static_acce_var: 0.07
+
+phi_constraint:
+  phi_threshold: 0.0001
+  phi_std: 0.01
+
+ieskf_imu:
+  imu_dt: 0.005
+  acce_noise: 0.08
+  gyro_noise: 0.004
+  bias_acce_walk: 4.0e-4  # 0.0004
+  bias_gyro_walk: 5.0e-6  # 5.0e-6
+  num_iteration: 10
+  quit_eps: 0.0001
+
+ndt:
+  max_iter: 15            # 15, 30(ouster)
+  voxel_size: 2.5           # 3, 2.5(robosense)
+  min_effective_pts: 10
+  min_pts_in_voxel: 10
+  max_pts_in_voxel: 50     # 50
+  eps: 0.0001
+  res_outlier_th: 5.0     # 5.0
+  capacity: 100000
+  info_ratio: 5.0
