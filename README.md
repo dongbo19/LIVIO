@@ -1,6 +1,11 @@
 # LIVIO
 ## A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization
+
+LIVIO is a real-time lidar-visual-inertial odometry system that combines filtering and optimization for accurate and robust localization. It consists of a lidar-inertial system based on an iterated error-state Kalman filter (IESKF) and a visual-inertial system based on nonlinear optimization. The two systems are integrated by incorporating lidar-inertial odometry as a prior constraint in the visual-inertial factor graph.
+
 ![LIVIO pipeline](https://github.com/dongbo19/LIVIO/blob/main/config/gif/graphical_abstract.png)
+
+Bo Dong and Xu Chang. **LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization**. *IEEE Sensors Journal*, vol. 25, no. 13, pp. 25515-25524, 2025. [**IEEE Xplore**](https://ieeexplore.ieee.org/abstract/document/11018181).
 # 1. Prerequisites
 * System  
   * Ubuntu 20.04  
@@ -48,7 +53,23 @@ keyframe_pos_thres: keyframe position threshold, with a default value of 1 meter
 keyframe_ang_thres: keyframe angle threshold, with a default value of 5 degrees.
 max_keyframe: sub-map size.
 ```
-# 5. Acknowledgement
+# 5. Citation
+
+If you use LIVIO in your research, please cite our paper:
+
+```bibtex
+@article{dong2025livio,
+  title={{LIVIO}: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization},
+  author={Dong, Bo and Chang, Xu},
+  journal={IEEE Sensors Journal},
+  volume={25},
+  number={13},
+  pages={25515--25524},
+  doi={10.1109/JSEN.2025.3570848},
+  year={2025}
+}
+```
+# 6. Acknowledgement
 * The VI-SLAM module is adapted from [VINS-MONO](https://github.com/HKUST-Aerial-Robotics/VINS-Mono)
 * The NDT registration code is partially based on [slam_in_autonomous_driving](https://github.com/gaoxiang12/slam_in_autonomous_driving)
 
