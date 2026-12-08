@@ -5,7 +5,7 @@ LIVIO is a real-time lidar-visual-inertial odometry system that combines filteri
 
 ![LIVIO pipeline](https://github.com/dongbo19/LIVIO/blob/main/config/gif/graphical_abstract.png)
 
-Bo Dong and Xu Chang. **LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization**. *IEEE Sensors Journal*, vol. 25, no. 13, pp. 25515-25524, 2025. [**IEEE Xplore**](https://ieeexplore.ieee.org/abstract/document/11018181).
+Bo Dong and Xu Chang. **LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization**. *IEEE Sensors Journal*, vol. 25, no. 13, pp. 25515-25524, 2025. [**IEEE Xplore**](https://ieeexplore.ieee.org/abstract/document/11018181)[**PDF**](https://arxiv.org/pdf/2612.08793).
 # 1. Prerequisites
 * System  
   * Ubuntu 20.04  
